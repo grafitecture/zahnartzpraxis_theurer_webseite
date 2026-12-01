@@ -1,8 +1,8 @@
 /* ==========================================================================
    Weihnachtsbalken über der Kopfzeile (Dezember 2026)
    --------------------------------------------------------------------------
-   Tannengirlande in Praxisblau mit hängenden Anhängern, alle gleich groß.
-   Sichtbar nur, solange assets/js/weihnachten.js die Klasse
+   Tannengirlande in Praxisblau mit hängenden Anhängern, alle gleich groß,
+   dazu dezenter Schneefall (unten). Sichtbar nur, solange assets/js/weihnachten.js die Klasse
    .is-xmas an <html> setzt (bis 26.12.2026, 24:00 Uhr). Ohne JavaScript,
    ohne diese Datei oder nach dem Enddatum bleibt alles wie gewohnt.
    Der Balken scrollt weg, die Kopfzeile bleibt angeheftet. Seine Höhe steht
@@ -119,6 +119,93 @@
   .xmas__item--kugel-klein { --x: 93%; }
 }
 
+/* --------------------------------------------------------------------------
+   Schneefall: wenige weiße Flocken fallen langsam von oben nach unten, fest
+   im Fenster, hinter allen Inhalten (z-index 0, am Ende von <body>): über den
+   Flächen und Verläufen, aber unter Text, Fotos, Kopfzeile und Balken.
+   Kristalle (flocke.svg mit zarter himmelblauer Kontur, damit sie auch auf
+   Weiß zu sehen sind) und runde Punkte im Wechsel. Nur bei
+   prefers-reduced-motion: no-preference; Smartphone 18 statt 32 Flocken.
+   -------------------------------------------------------------------------- */
+.xmas-snow { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-xmas .xmas-snow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+.xmas-snow i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  opacity: var(--o);
+  translate: 0 -2rem;
+  background: url("../img/weihnachten/flocke.svg") center / contain no-repeat;
+  animation:
+    xmas-fall var(--d) linear var(--dl) infinite,
+    xmas-sway var(--sw) ease-in-out var(--dl) infinite alternate;
+  will-change: translate, transform;
+}
+/* jede zweite Flocke ein weicher Punkt */
+.xmas-snow i:nth-child(even) {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-white) 48%, var(--c-sky) 62%, transparent 74%);
+}
+
+@keyframes xmas-fall {
+  from { translate: 0 -2rem; }
+  to   { translate: 0 calc(100vh + 2rem); }
+}
+@keyframes xmas-sway {
+  from { transform: translateX(calc(-1 * var(--a))) rotate(-20deg); }
+  to   { transform: translateX(var(--a)) rotate(20deg); }
+}
+
+.xmas-snow i:nth-child(1) { --x: 61.7%; --s: 1.284rem; --d: 24.1s; --dl: -23.2s; --sw: 6.7s; --a: 1.23rem; --o: 0.92; }
+.xmas-snow i:nth-child(2) { --x: 80.8%; --s: 0.411rem; --d: 26.0s; --dl: -23.0s; --sw: 5.5s; --a: 1.62rem; --o: 0.78; }
+.xmas-snow i:nth-child(3) { --x: 55.5%; --s: 1.232rem; --d: 25.8s; --dl: -24.8s; --sw: 6.4s; --a: 1.77rem; --o: 0.81; }
+.xmas-snow i:nth-child(4) { --x: 16.5%; --s: 0.512rem; --d: 21.6s; --dl: -14.0s; --sw: 7.5s; --a: 1.44rem; --o: 0.95; }
+.xmas-snow i:nth-child(5) { --x: 33.4%; --s: 1.291rem; --d: 21.6s; --dl: -0.2s; --sw: 4.7s; --a: 0.78rem; --o: 0.97; }
+.xmas-snow i:nth-child(6) { --x: 11.8%; --s: 0.607rem; --d: 29.4s; --dl: -10.6s; --sw: 6.8s; --a: 0.84rem; --o: 0.92; }
+.xmas-snow i:nth-child(7) { --x: 87.2%; --s: 1.124rem; --d: 22.5s; --dl: -9.8s; --sw: 6.7s; --a: 1.40rem; --o: 0.76; }
+.xmas-snow i:nth-child(8) { --x: 89.1%; --s: 0.578rem; --d: 20.1s; --dl: -8.8s; --sw: 5.6s; --a: 1.46rem; --o: 0.99; }
+.xmas-snow i:nth-child(9) { --x: 50.6%; --s: 0.967rem; --d: 19.6s; --dl: -8.4s; --sw: 7.2s; --a: 1.47rem; --o: 0.99; }
+.xmas-snow i:nth-child(10) { --x: 23.6%; --s: 0.468rem; --d: 25.1s; --dl: -4.9s; --sw: 7.2s; --a: 1.63rem; --o: 0.79; }
+.xmas-snow i:nth-child(11) { --x: 72.8%; --s: 1.101rem; --d: 28.8s; --dl: -15.8s; --sw: 4.3s; --a: 1.60rem; --o: 0.90; }
+.xmas-snow i:nth-child(12) { --x: 27.3%; --s: 0.386rem; --d: 18.8s; --dl: -10.3s; --sw: 4.4s; --a: 0.92rem; --o: 0.94; }
+.xmas-snow i:nth-child(13) { --x: 20.6%; --s: 1.207rem; --d: 21.0s; --dl: -12.1s; --sw: 4.0s; --a: 1.71rem; --o: 0.97; }
+.xmas-snow i:nth-child(14) { --x: 4.7%; --s: 0.511rem; --d: 25.7s; --dl: -12.1s; --sw: 7.3s; --a: 0.76rem; --o: 0.90; }
+.xmas-snow i:nth-child(15) { --x: 77.8%; --s: 1.084rem; --d: 25.7s; --dl: -4.1s; --sw: 5.0s; --a: 0.76rem; --o: 0.95; }
+.xmas-snow i:nth-child(16) { --x: 48.7%; --s: 0.473rem; --d: 24.2s; --dl: -3.6s; --sw: 5.8s; --a: 1.57rem; --o: 0.84; }
+.xmas-snow i:nth-child(17) { --x: 39.7%; --s: 0.912rem; --d: 29.4s; --dl: -24.5s; --sw: 5.4s; --a: 1.38rem; --o: 0.98; }
+.xmas-snow i:nth-child(18) { --x: 7.8%; --s: 0.494rem; --d: 29.2s; --dl: -20.0s; --sw: 4.1s; --a: 1.14rem; --o: 0.98; }
+.xmas-snow i:nth-child(19) { --x: 42.4%; --s: 1.184rem; --d: 23.0s; --dl: -3.9s; --sw: 5.6s; --a: 1.31rem; --o: 0.80; }
+.xmas-snow i:nth-child(20) { --x: 91.1%; --s: 0.433rem; --d: 24.7s; --dl: -17.6s; --sw: 5.6s; --a: 1.26rem; --o: 0.76; }
+.xmas-snow i:nth-child(21) { --x: 67.6%; --s: 1.199rem; --d: 25.1s; --dl: -23.3s; --sw: 4.6s; --a: 0.66rem; --o: 0.97; }
+.xmas-snow i:nth-child(22) { --x: 36.6%; --s: 0.545rem; --d: 25.0s; --dl: -0.5s; --sw: 5.7s; --a: 1.37rem; --o: 0.80; }
+.xmas-snow i:nth-child(23) { --x: 0.6%; --s: 0.944rem; --d: 28.4s; --dl: -18.8s; --sw: 7.1s; --a: 0.82rem; --o: 0.82; }
+.xmas-snow i:nth-child(24) { --x: 94.9%; --s: 0.471rem; --d: 23.5s; --dl: -4.4s; --sw: 7.0s; --a: 0.81rem; --o: 0.87; }
+.xmas-snow i:nth-child(25) { --x: 98.6%; --s: 1.019rem; --d: 30.0s; --dl: -5.3s; --sw: 6.9s; --a: 1.22rem; --o: 0.86; }
+.xmas-snow i:nth-child(26) { --x: 83.6%; --s: 0.443rem; --d: 23.4s; --dl: -2.2s; --sw: 5.8s; --a: 0.86rem; --o: 0.75; }
+.xmas-snow i:nth-child(27) { --x: 69.6%; --s: 1.040rem; --d: 17.3s; --dl: -9.4s; --sw: 5.6s; --a: 1.60rem; --o: 0.96; }
+.xmas-snow i:nth-child(28) { --x: 64.5%; --s: 0.587rem; --d: 18.6s; --dl: -6.5s; --sw: 4.1s; --a: 1.42rem; --o: 0.95; }
+.xmas-snow i:nth-child(29) { --x: 13.1%; --s: 1.015rem; --d: 19.0s; --dl: -14.3s; --sw: 6.2s; --a: 1.48rem; --o: 0.89; }
+.xmas-snow i:nth-child(30) { --x: 44.7%; --s: 0.408rem; --d: 23.9s; --dl: -18.7s; --sw: 6.3s; --a: 0.72rem; --o: 0.86; }
+.xmas-snow i:nth-child(31) { --x: 29.8%; --s: 1.053rem; --d: 17.5s; --dl: -14.0s; --sw: 4.2s; --a: 1.38rem; --o: 0.78; }
+.xmas-snow i:nth-child(32) { --x: 57.7%; --s: 0.391rem; --d: 20.4s; --dl: -19.0s; --sw: 6.1s; --a: 0.79rem; --o: 0.81; }
+
+@media (max-width: 47.99em) {
+  .xmas-snow i:nth-child(n+19) { display: none; }
+}
+
 /* Querformat auf Smartphones (unter 600 px hoch): kein Balken – sonst
    verschwände das Teamfoto hinter der Schnellkontakt-Leiste */
 @media (max-width: 63.99em) and (orientation: landscape) and (max-height: 37.49em) {
@@ -128,10 +215,12 @@
 
 /* Hoher Kontrast (Windows): Dekoration ausblenden */
 @media (forced-colors: active) {
-  .is-xmas .xmas { display: none; }
+  .is-xmas .xmas,
+  .is-xmas .xmas-snow { display: none; }
   .is-xmas { --banner-h: 0px; }
 }
 
 @media print {
-  .xmas { display: none !important; }
+  .xmas,
+  .xmas-snow { display: none !important; }
 }

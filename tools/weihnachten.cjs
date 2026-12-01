@@ -3,6 +3,7 @@
  *   - girlande.svg      Tannengirlande, nahtlos wiederholbar (Praxisblau, Himmelblau)
  *   - <anhaenger>.svg   Anhänger mit Schleife: glocke, geschenk, schneeflocke,
  *                       tanne, kugel, zahn, stern, socke, kugel-klein
+ *   - flocke.svg        Schneeflocke für den Schneefall
  *
  * Aufruf: node tools/weihnachten.cjs
  * Alle Formen sind eigene Zeichnungen. Farben = Tokens aus main.css.
@@ -145,6 +146,25 @@ const ornaments = {
     `<path d="M13 41c2-6 6.5-10 12-11.5" fill="none" stroke="${WHITE}" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>` +
     bow(28, 9)),
 };
+
+/* Schneeflocke für den Schneefall: weiß, darunter eine zarte himmelblaue
+   Kontur, damit sie auch auf Weiß zu sehen ist */
+ornaments.flocke = (() => {
+  const c = 12, R = 9.5;
+  let d = '';
+  for (let i = 0; i < 6; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 3;
+    d += `M${c} ${c}L${r(c + R * Math.cos(a))} ${r(c + R * Math.sin(a))}`;
+    const bx = c + R * 0.58 * Math.cos(a), by = c + R * 0.58 * Math.sin(a);
+    [-1, 1].forEach((sg) => {
+      const b = a + sg * Math.PI / 4;
+      d += `M${r(bx)} ${r(by)}L${r(bx + 3.4 * Math.cos(b))} ${r(by + 3.4 * Math.sin(b))}`;
+    });
+  }
+  return svg(24, 24,
+    `<path d="${d}" fill="none" stroke="${SKY}" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>` +
+    `<path d="${d}" fill="none" stroke="${WHITE}" stroke-width="1.9" stroke-linecap="round"/>`);
+})();
 
 for (const [name, content] of Object.entries(ornaments)) {
   fs.writeFileSync(path.join(OUT, `${name}.svg`), content);

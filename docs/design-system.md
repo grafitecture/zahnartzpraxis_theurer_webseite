@@ -324,8 +324,17 @@ Anhänger.
   kleiner (z. B. 1440 × 790: Foto 124 statt 211 px hoch; 390 × 664:
   Überschrift Form B statt Form A). Die mitwandernde Zahn-Grafik beginnt um
   die Balkenhöhe tiefer.
-- **Ohne Balken:** Querformat auf Smartphones (unter 600 px hoch), hoher
-  Kontrast (`forced-colors`), Druck, ohne JavaScript.
+- **Schneefall** (Wunsch Martin, 01.12.2026: „von oben schneit es, dezent“):
+  32 weiße Flocken (Smartphone 18), abwechselnd Kristalle (`flocke.svg`,
+  0,9–1,4 rem, mit zarter himmelblauer Kontur, damit sie auch auf Weiß zu sehen
+  sind) und weiche Punkte (0,4–0,6 rem). Sie fallen langsam (16–30 s pro
+  Bildschirmhöhe) und pendeln leicht seitlich. Ebene fest im Fenster
+  (`.xmas-snow`, am Ende von `<body>`, `z-index: 0`): über Flächen und
+  Verläufen, aber hinter Text, Fotos, Kopfzeile und Balken. Nur im
+  Weihnachtszeitraum und bei `prefers-reduced-motion: no-preference`.
+- **Ohne Balken und Schnee:** Querformat auf Smartphones (unter 600 px hoch,
+  nur der Balken entfällt), hoher Kontrast (`forced-colors`), Druck, ohne
+  JavaScript.
 - **Zeitsteuerung:** `assets/js/weihnachten.js` (im `<head>` ohne `defer`,
   damit nichts springt) setzt `.is-xmas` an `<html>` vom 01.12.2026, 00:00 Uhr
   bis 26.12.2026, 24:00 Uhr (MEZ). Danach ist die Seite pixelgleich wie ohne
