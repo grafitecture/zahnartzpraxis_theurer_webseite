@@ -299,15 +299,17 @@ bleibt die alte Reihenfolge (Desktop: Dreierblock über dem Teamfoto).
 ## Weihnachtsbalken (Dezember 2026)
 
 Wunsch Martin (01.12.2026): Kopfbereich weihnachtlich, ein Balken mit
-hängenden Weihnachtselementen, in der größten Kugel das Theurer-Logo, alles
-im Praxisblau; live bis 26.12.2026, 24:00 Uhr.
+hängenden Weihnachtselementen, alles im Praxisblau; live bis 26.12.2026,
+24:00 Uhr. Die erste Fassung hatte in der Mitte eine große Kugel mit dem Logo;
+auf Martins Wunsch noch am selben Tag ohne Logo und so groß wie die anderen
+Anhänger.
 
 - **Aufbau:** Tannengirlande über die volle Breite (Band und Zweige in
   Praxisblau, hintere Zweige in Himmelblau), darunter an gepunkteten Fäden
-  Glocke, Geschenk, Schneeflocke, Tanne, große Kugel, Zahn, Stern, Socke und
-  kleine Kugel (alles eigene Zeichnungen; Smartphone ohne Schneeflocke und
-  Tanne). Die große Kugel trägt das Logo in Weiß (Schrift voll, Zahn 40 %,
-  Lächeln im H 85 % Deckkraft). Die Anhänger schaukeln sanft (nur bei
+  Glocke, Geschenk, Schneeflocke, Tanne, Kugel mit Punktring und Stern (Mitte),
+  Zahn, Stern, Socke und kleine Kugel mit Zickzackband – alle gleich groß
+  (46–48 `--u`), eigene Zeichnungen; Smartphone ohne Schneeflocke und Tanne.
+  Die Anhänger schaukeln sanft (nur bei
   `prefers-reduced-motion: no-preference`).
 - **Lage:** als eigener Balken über der Kopfzeile auf allen Seiten mit
   Kopfzeile. Er scrollt weg, die Kopfzeile bleibt angeheftet. Weißer Grund.
@@ -322,11 +324,6 @@ im Praxisblau; live bis 26.12.2026, 24:00 Uhr.
   kleiner (z. B. 1440 × 790: Foto 124 statt 211 px hoch; 390 × 664:
   Überschrift Form B statt Form A). Die mitwandernde Zahn-Grafik beginnt um
   die Balkenhöhe tiefer.
-- **Große Kugel am Desktop:** ab `80em` auf der Startseite tiefer und größer
-  (176 statt 94 `--u`), sie hängt in die freie Mitte der Kopfzeile zwischen
-  Logo und Navigation. Nur solange der Dreierblock im Bild ist
-  (`.reach-in-view`); sonst (Telefon in der Kopfzeile, Unterseiten) auf
-  normale Größe verkleinert (`scale: 0.534`).
 - **Ohne Balken:** Querformat auf Smartphones (unter 600 px hoch), hoher
   Kontrast (`forced-colors`), Druck, ohne JavaScript.
 - **Zeitsteuerung:** `assets/js/weihnachten.js` (im `<head>` ohne `defer`,

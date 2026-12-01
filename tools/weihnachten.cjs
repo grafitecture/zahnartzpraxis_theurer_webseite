@@ -2,10 +2,9 @@
  * Weihnachtsbalken: erzeugt die Grafiken in public/assets/img/weihnachten/
  *   - girlande.svg      Tannengirlande, nahtlos wiederholbar (Praxisblau, Himmelblau)
  *   - <anhaenger>.svg   Anhänger mit Schleife: glocke, geschenk, schneeflocke,
- *                       tanne, kugel (groß, für das Logo), zahn, stern, socke, kugel-klein
- *   - logo-weiss-*.webp/avif  Logo in Weiß für die große Kugel (Zahn mit 40 % Deckkraft)
+ *                       tanne, kugel, zahn, stern, socke, kugel-klein
  *
- * Aufruf (sharp liegt global): NODE_PATH=$(npm root -g) node tools/weihnachten.cjs
+ * Aufruf: node tools/weihnachten.cjs
  * Alle Formen sind eigene Zeichnungen. Farben = Tokens aus main.css.
  */
 'use strict';
@@ -104,21 +103,15 @@ const ornaments = {
     `<rect x="26" y="66" width="8" height="10" rx="1.2" fill="${BLUE}"/>` +
     bow(30, 9)),
 
-  /* Große Kugel: Kappe, Punktring, je drei Sterne oben und unten; das Logo legt main.css darüber */
-  kugel: (() => {
-    const cx = 100, cy = 134;
-    const stars = [-1, 0, 1].map((i) => `<path d="${starPath(cx + i * 13, 70 + Math.abs(i) * 1.5, 5, 2.1)}"/><path d="${starPath(cx + i * 13, 198 - Math.abs(i) * 1.5, 5, 2.1)}"/>`).join('');
-    return svg(200, 236,
-      `<path d="M100 14V26" stroke="${BLUE}" stroke-width="3"/>` +
-      `<rect x="86" y="22" width="28" height="16" rx="3" fill="${BLUE}"/>` +
-      `<path d="M91 28.5h18" stroke="${WHITE}" stroke-width="1.6" stroke-linecap="round"/>` +
-      `<circle cx="${cx}" cy="${cy}" r="98" fill="${BLUE}"/>` +
-      `<circle cx="${cx}" cy="${cy}" r="89" fill="none" stroke="${WHITE}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 8.1"/>` +
-      `<circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${WHITE}" stroke-width="1.2" opacity=".5"/>` +
-      `<g fill="${WHITE}">${stars}</g>` +
-      `<path d="M27 104c6-26 25-46 50-54" fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round" opacity=".28"/>` +
-      bow(100, 14, 2));
-  })(),
+  /* Kugel mit Punktring und Stern */
+  kugel: svg(64, 84,
+    `<path d="M32 9V20" stroke="${BLUE}" stroke-width="2"/>` +
+    `<rect x="26" y="19" width="12" height="7" rx="1.5" fill="${BLUE}"/>` +
+    `<circle cx="32" cy="52" r="26" fill="${BLUE}"/>` +
+    `<circle cx="32" cy="52" r="21.5" fill="none" stroke="${WHITE}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 5.2"/>` +
+    `<path d="${starPath(32, 53, 9.5, 4)}" fill="${WHITE}"/>` +
+    `<path d="M14.5 44c2-6.5 6.5-11 12.5-12.8" fill="none" stroke="${WHITE}" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>` +
+    bow(32, 9)),
 
   /* Zahn mit Glanz (Zahnform wie bei den Leistungs-Icons) */
   zahn: svg(60, 84,
@@ -226,34 +219,4 @@ fs.writeFileSync(path.join(OUT, 'girlande.svg'), svg(TILE, 64,
   `<path d="${front}" fill="none" stroke="${BLUE}" stroke-width="1.7" stroke-linecap="round"/>` +
   `<path d="${band}" fill="${BLUE}"/>`));
 
-/* ---------------------------------------------------------------------
- * Logo in Weiß: Schrift voll, Zahn (graue Pixel) mit 40 %, das Lächeln
- * im H von THEURER mit 85 %, damit der Name lesbar bleibt
- * ------------------------------------------------------------------ */
-async function whiteLogo() {
-  let sharp;
-  try { sharp = require('sharp'); } catch (e) {
-    console.warn('sharp fehlt – Logo nicht erzeugt (NODE_PATH=$(npm root -g) setzen)');
-    return;
-  }
-  const src = path.join(__dirname, '..', 'public', 'assets', 'img', 'logo-zahnarztpraxis-theurer-777.webp');
-  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < data.length; i += 4) {
-    const R = data[i], G = data[i + 1], B = data[i + 2];
-    const max = Math.max(R, G, B), min = Math.min(R, G, B);
-    const sat = max ? (max - min) / max : 0;
-    const grey = sat < 0.16; // Zahn und Lächeln sind Silbergrau, Schrift ist blau
-    const px = (i / 4) % info.width, py = Math.floor(i / 4 / info.width);
-    const smile = px > 150 && px < 250 && py > 235 && py < 300; // Querstrich des H in THEURER
-    data[i] = data[i + 1] = data[i + 2] = 255;
-    if (grey) data[i + 3] = Math.round(data[i + 3] * (smile ? 0.85 : 0.4));
-  }
-  const base = sharp(data, { raw: info });
-  for (const w of [240, 400]) {
-    const img = base.clone().resize({ width: w });
-    await img.clone().webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(OUT, `logo-weiss-${w}.webp`));
-    await img.clone().avif({ quality: 70 }).toFile(path.join(OUT, `logo-weiss-${w}.avif`));
-  }
-}
-
-whiteLogo().then(() => console.log('Weihnachtsgrafiken in', path.relative(process.cwd(), OUT)));
+console.log('Weihnachtsgrafiken in', path.relative(process.cwd(), OUT));

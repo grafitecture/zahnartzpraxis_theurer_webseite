@@ -179,8 +179,8 @@ Die Originale der alten Website liegen im Branch `legacy-import`.
 erzeugt `zahn-schwebend-1920` (Silbergrau mit Transparenz, ohne weißen Auslauf).
 Wie stark sie beim Scrollen ausblendet, steuert `TOOTH_FADE` in `main.js`.
 
-**Weihnachtsbalken** – `NODE_PATH=$(npm root -g) node tools/weihnachten.cjs`
-erzeugt Girlande, Anhänger und das weiße Logo in `assets/img/weihnachten/`.
+**Weihnachtsbalken** – `node tools/weihnachten.cjs` erzeugt Girlande und
+Anhänger in `assets/img/weihnachten/`.
 Sichtbar nur im Zeitraum aus `assets/js/weihnachten.js` (2026: bis 26.12.,
 24:00 Uhr); Stile in `assets/css/weihnachten.css`, Details in
 `docs/design-system.md`.

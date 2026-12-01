@@ -1,8 +1,8 @@
 /* ==========================================================================
    Weihnachtsbalken über der Kopfzeile (Dezember 2026)
    --------------------------------------------------------------------------
-   Tannengirlande in Praxisblau mit hängenden Anhängern; in der großen Kugel
-   das Logo in Weiß. Sichtbar nur, solange assets/js/weihnachten.js die Klasse
+   Tannengirlande in Praxisblau mit hängenden Anhängern, alle gleich groß.
+   Sichtbar nur, solange assets/js/weihnachten.js die Klasse
    .is-xmas an <html> setzt (bis 26.12.2026, 24:00 Uhr). Ohne JavaScript,
    ohne diese Datei oder nach dem Enddatum bleibt alles wie gewohnt.
    Der Balken scrollt weg, die Kopfzeile bleibt angeheftet. Seine Höhe steht
@@ -94,58 +94,17 @@
 .xmas__item--socke        { --img: url("../img/weihnachten/socke.svg");        --ar: 0.667; --x: 84%;   --len: 22; --oh: 48; --dur: 4.8s; --delay: -0.3s; }
 .xmas__item--kugel-klein  { --img: url("../img/weihnachten/kugel-klein.svg");  --ar: 0.667; --x: 95%;   --len: 42; --oh: 48; --dur: 4.3s; --delay: -2.7s; }
 
-/* Große Kugel mit Logo: hängt direkt unter der Girlande */
-.xmas__item--kugel {
-  --img: url("../img/weihnachten/kugel.svg");
-  --ar: 0.847;
-  --x: 50%;
-  --len: 0;
-  --oh: 94;
-  --amp: 1deg;
-  --dur: 5.5s;
-  z-index: 1;
-}
-.xmas__item--kugel::before { content: none; }
-/* Logo mittig auf der Kugel (Kugelmitte bei 134 von 236) */
-.xmas__logo {
-  position: absolute;
-  left: 50%;
-  top: 56.78%;
-  width: 70%;
-  aspect-ratio: 777 / 405;
-  translate: -50% -50%;
-  background-image: url("../img/weihnachten/logo-weiss-400.webp");
-  background-image: image-set(url("../img/weihnachten/logo-weiss-400.avif") type("image/avif"), url("../img/weihnachten/logo-weiss-400.webp") type("image/webp"));
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
+.xmas__item--kugel        { --img: url("../img/weihnachten/kugel.svg");        --ar: 0.762; --x: 50%;   --len: 28; --oh: 48; --dur: 5.5s; --delay: -1.5s; }
 
 /* Sanftes Schaukeln, nur wenn Bewegung erwünscht ist */
 @media (prefers-reduced-motion: no-preference) {
   .xmas__item {
     animation: xmas-swing var(--dur) ease-in-out var(--delay) infinite alternate;
   }
-  .xmas__item--kugel { transition: scale 0.35s var(--ease); }
 }
 @keyframes xmas-swing {
   from { rotate: calc(-1 * var(--amp)); }
   to   { rotate: var(--amp); }
-}
-
-/* Breite Bildschirme (ab 80em), Startseite: Die große Kugel hängt tiefer,
-   in die freie Mitte der Kopfzeile zwischen Logo und Navigation – größer,
-   ohne dem Hero Höhe zu nehmen. Nur solange der Dreierblock im Bild ist
-   (.reach-in-view, main.js), denn sonst steht das Telefon in der Kopfzeile
-   und die Navigation reicht bis zur Mitte (Unterseiten immer). Dann schrumpft
-   die Kugel weich auf die normale Größe (176 × 0,534 = 94). */
-@media (min-width: 80em) {
-  .is-xmas .xmas { overflow: visible; }
-  .xmas__item--kugel {
-    --oh: 176;
-    scale: 0.534;
-  }
-  .reach-in-view .xmas__item--kugel { scale: 1; }
 }
 
 /* Smartphone: sieben Anhänger, Schneeflocke und Tanne entfallen */
