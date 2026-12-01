@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+
+html, body { margin: 0; padding: 0; }
+body { width: 540px; height: 960px; overflow: hidden; position: relative;
+  font-family: "Source Sans 3", "SS3", sans-serif; color: #33434d;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fafd 38%, #e4eff9 100%); }
+.swoosh { position: absolute; inset: 0; z-index: 0; opacity: .55; }
+.snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.snow i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
+.snow i.k { background: url("../assets/img/weihnachten/flocke.svg") center / contain no-repeat; }
+.snow i.d { border-radius: 50%; background: #b9d7ef; }
+.text { position: absolute; left: 40px; right: 40px; top: 150px; z-index: 3; }
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 30px; padding: 0 18px 0 14px;
+  border: 1px solid rgba(0,135,203,.5); border-radius: 999px; background: rgba(255,255,255,.85);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .16em; color: #00649a; text-transform: uppercase; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0087cb; }
+h1 { margin: 26px 0 0; font-weight: 300; font-size: 66px; line-height: 1.0; letter-spacing: -0.01em; color: #0087cb; }
+.sub { margin: 18px 0 0; font-size: 21px; line-height: 1.35; color: #33434d; }
+.url { margin: 12px 0 0; display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 600; color: #00649a; }
+.url svg { width: 19px; height: 19px; }
+.phone-wrap { position: absolute; left: 50%; top: var(--py); z-index: 2; transform-origin: top center;
+  transform: translateX(-50%) scale(var(--ps)); }
+.phone { width: 414px; height: 868px; border-radius: 62px; background: #1a2933; padding: 12px; box-sizing: border-box;
+  box-shadow: 0 40px 80px -30px rgba(0,60,100,.45), 0 10px 30px -10px rgba(0,60,100,.25), inset 0 0 0 2px #3a4a55; position: relative; }
+.screen { width: 390px; height: 844px; border-radius: 50px; overflow: hidden; background: #fff; position: relative; }
+.status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 36px;
+  font-size: 16px; font-weight: 600; color: #1a2933; background: #fff; }
+.island { position: absolute; top: 10px; left: 50%; width: 112px; height: 30px; margin-left: -56px; border-radius: 20px; background: #0d151b; }
+.status .icons { display: flex; gap: 6px; align-items: center; }
+.bar { height: 50px; background: #fff; display: flex; align-items: center; padding: 0 14px; border-bottom: 1px solid #e6edf2; }
+.addr { flex: 1; height: 36px; border-radius: 12px; background: #f0f3f5; display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 15px; color: #33434d; }
+.addr svg { width: 12px; height: 12px; }
+iframe { display: block; width: 390px; height: 750px; border: 0; }
+</style></head>
+<body>
+<svg class="swoosh" viewBox="0 0 540 960" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 520 C 80 430, 200 470, 300 520 S 500 560, 600 470 L 600 560 C 500 640, 400 610, 300 580 S 80 520, -40 600 Z" fill="#eef1f3"/>
+</svg>
+<div class="snow" id="snow"></div>
+<div class="text">
+  <div class="pill">Weihnachtszeit 2026</div>
+  <h1>Bei uns schneit’s!</h1>
+  <p class="sub">Auf unserer Website ist jetzt Weihnachten.</p>
+  <p class="url"><svg viewBox="0 0 24 24" fill="none" stroke="#00649a" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg>zahnarztpraxis-theurer.de</p>
+</div>
+<div class="phone-wrap" id="pw">
+  <div class="phone"><div class="screen">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1a2933"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#1a2933"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#1a2933"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1a2933"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1a2933" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#1a2933"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" fill="#1a2933" opacity=".5"/></svg>
+    </span></div>
+    <div class="bar"><div class="addr"><svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#56646d"/><path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#56646d" stroke-width="1.6"/></svg>zahnarztpraxis-theurer.de</div></div>
+    <iframe id="site" src="../index.html" scrolling="no"></iframe>
+  </div></div>
+</div>
+<script>
+const P = new URLSearchParams(location.search);
+const W = 540, H = 960;
+document.getElementById('pw').style.setProperty('--py', (P.get('py') || 392) + 'px');
+document.getElementById('pw').style.setProperty('--ps', P.get('ps') || 0.645);
+// Schnee außen: deterministisch aus t berechnet
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const flakes = [];
+const snow = document.getElementById('snow');
+for (let n = 0; n < 36; n++) {
+  const k = n % 3 !== 2;
+  const s = k ? 12 + rnd() * 16 : 3.5 + rnd() * 4.5;
+  const el = document.createElement('i'); el.className = k ? 'k' : 'd';
+  el.style.width = el.style.height = s + 'px'; el.style.opacity = (0.75 + rnd() * 0.25).toFixed(2);
+  snow.appendChild(el);
+  flakes.push({ el, s, x: rnd() * W, y: rnd() * (H + 60), v: 22 + rnd() * 26, a: 6 + rnd() * 14, p: 4 + rnd() * 4, f: rnd() * 6.28, r: rnd() * 360, rv: (rnd() - .5) * 30 });
+}
+function outer(t) {
+  for (const f of flakes) {
+    const y = ((f.y + f.v * t) % (H + 60)) - 30;
+    const x = f.x + f.a * Math.sin(6.283 * t / f.p + f.f);
+    f.el.style.transform = `translate(${x - f.s/2}px, ${y - f.s/2}px) rotate(${f.r + f.rv * t}deg)`;
+  }
+}
+let base = null;
+window.prep = () => {
+  const d = document.getElementById('site').contentDocument;
+  const anims = d.getAnimations();
+  anims.forEach(a => a.pause());
+  base = anims.map(a => [a, a.currentTime]);
+  return anims.length;
+};
+window.setT = (t) => {
+  if (base) for (const [a, c] of base) a.currentTime = c + t * 1000;
+  outer(t);
+};
+outer(0);
+</script>
+</body></html>
