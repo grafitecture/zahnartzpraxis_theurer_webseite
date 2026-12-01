@@ -9,6 +9,11 @@
       "en": { "titel": "Caring and modern", "alt": "Caring and modern: dentist Désirée Theurer and her team, with a team photo (post in German)" }
     },
     {
+      "datei": "17-reel-website-weihnachten.png", "slug": "reel-website-weihnachten", "typ": "reel", "url": "https://www.instagram.com/reel/DgalpTQvsM1/",
+      "de": { "titel": "Bei uns schneit’s!", "alt": "Reel: Bei uns schneit’s! Unsere Website auf dem Smartphone, mit Weihnachtsgirlande, hängendem Schmuck und fallendem Schnee" },
+      "en": { "titel": "It’s snowing here!", "alt": "Reel: It’s snowing here! Our website on a smartphone, with a Christmas garland, hanging decorations and falling snow (video in German)" }
+    },
+    {
       "datei": "16-reel-weihnachtsfeier-2026.png", "slug": "reel-weihnachtsfeier-2026", "typ": "reel", "url": "https://www.instagram.com/reel/DgPooa5BfOF/",
       "de": { "titel": "Unser Weihnachtsabend", "alt": "Reel: Weihnachtsfeier 2026, ein Abend mit unserem Team, mit Gruppenfoto vor einer Theaterkulisse" },
       "en": { "titel": "Our Christmas evening", "alt": "Reel: Christmas party 2026, an evening with our team, with a group photo in front of a theatre set (video in German)" }
@@ -42,11 +47,6 @@
       "datei": "frau-theurer.png", "slug": "frau-theurer", "typ": "karussell", "url": "https://www.instagram.com/p/DgNNVbqlvKA/",
       "de": { "titel": "Désirée Theurer", "alt": "Désirée Theurer, Zahnärztin und Inhaberin der Praxis, seit 2011 in der Praxis in Oldendorf" },
       "en": { "titel": "Désirée Theurer", "alt": "Désirée Theurer, dentist and owner of the practice (post in German)" }
-    },
-    {
-      "datei": "leistungen.png", "slug": "leistungen", "typ": "karussell", "url": "https://www.instagram.com/p/DgNOwz7ltSy/",
-      "de": { "titel": "Von der Vorsorge bis zum Zahnersatz", "alt": "Unsere Leistungen: von der Vorsorge bis zum Zahnersatz, mit Symbolen für Vorsorge, Zähne erhalten, Zahnersatz und Ästhetik" },
-      "en": { "titel": "From check-ups to dentures", "alt": "Our services: from check-ups to dentures (post in German)" }
     }
   ]
 }
