@@ -296,6 +296,46 @@ unten `clamp(var(--space-s), 3.5svh, var(--space-l))`; unter 720 px Höhe
 ragt der Dreierblock knapp unter den Rand. Ohne `svh`/Container-Einheiten
 bleibt die alte Reihenfolge (Desktop: Dreierblock über dem Teamfoto).
 
+## Weihnachtsbalken (Dezember 2026)
+
+Wunsch Martin (01.12.2026): Kopfbereich weihnachtlich, ein Balken mit
+hängenden Weihnachtselementen, in der größten Kugel das Theurer-Logo, alles
+im Praxisblau; live bis 26.12.2026, 24:00 Uhr.
+
+- **Aufbau:** Tannengirlande über die volle Breite (Band und Zweige in
+  Praxisblau, hintere Zweige in Himmelblau), darunter an gepunkteten Fäden
+  Glocke, Geschenk, Schneeflocke, Tanne, große Kugel, Zahn, Stern, Socke und
+  kleine Kugel (alles eigene Zeichnungen; Smartphone ohne Schneeflocke und
+  Tanne). Die große Kugel trägt das Logo in Weiß (Schrift voll, Zahn 40 %,
+  Lächeln im H 85 % Deckkraft). Die Anhänger schaukeln sanft (nur bei
+  `prefers-reduced-motion: no-preference`).
+- **Lage:** als eigener Balken über der Kopfzeile auf allen Seiten mit
+  Kopfzeile. Er scrollt weg, die Kopfzeile bleibt angeheftet. Weißer Grund.
+  Dekorativ (`aria-hidden`), keine Links.
+- **Höhe** `--banner-h` (Token in `main.css`, sonst `0px`): Smartphone
+  `clamp(5.25rem, 13svh, 6.5rem)`, ab `48em` `clamp(6rem, 13svh, 8rem)`, ab
+  `64em` `clamp(4.5rem, 11svh, 7.5rem)`. Alle Maße der Anhänger in
+  `--u` = 1/100 der Balkenhöhe.
+- **Hero = ein Bildschirm bleibt:** Der Hero zieht `--banner-h` ab
+  (`--hero-chrome` mobil, `min-height` am Desktop). Balken, Kopfzeile und Hero
+  füllen zusammen den ersten Bildschirm; Überschrift und Teamfoto werden dafür
+  kleiner (z. B. 1440 × 790: Foto 124 statt 211 px hoch; 390 × 664:
+  Überschrift Form B statt Form A). Die mitwandernde Zahn-Grafik beginnt um
+  die Balkenhöhe tiefer.
+- **Große Kugel am Desktop:** ab `80em` auf der Startseite tiefer und größer
+  (176 statt 94 `--u`), sie hängt in die freie Mitte der Kopfzeile zwischen
+  Logo und Navigation. Nur solange der Dreierblock im Bild ist
+  (`.reach-in-view`); sonst (Telefon in der Kopfzeile, Unterseiten) auf
+  normale Größe verkleinert (`scale: 0.534`).
+- **Ohne Balken:** Querformat auf Smartphones (unter 600 px hoch), hoher
+  Kontrast (`forced-colors`), Druck, ohne JavaScript.
+- **Zeitsteuerung:** `assets/js/weihnachten.js` (im `<head>` ohne `defer`,
+  damit nichts springt) setzt `.is-xmas` an `<html>` vom 01.12.2026, 00:00 Uhr
+  bis 26.12.2026, 24:00 Uhr (MEZ). Danach ist die Seite pixelgleich wie ohne
+  Balken (geprüft 390, 1024, 1440 px). Für ein anderes Jahr nur die beiden
+  Daten dort ändern. Stile: `assets/css/weihnachten.css`; Grafiken:
+  `node tools/weihnachten.cjs` → `assets/img/weihnachten/`.
+
 ## Instagram-Kacheln und Link-Seite
 
 **Kacheln** (`.insta`, im Abschnitt Praxis der Startseite, Anker `#instagram`):

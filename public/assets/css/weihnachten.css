@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Weihnachtsbalken über der Kopfzeile (Dezember 2026)
+   --------------------------------------------------------------------------
+   Tannengirlande in Praxisblau mit hängenden Anhängern; in der großen Kugel
+   das Logo in Weiß. Sichtbar nur, solange assets/js/weihnachten.js die Klasse
+   .is-xmas an <html> setzt (bis 26.12.2026, 24:00 Uhr). Ohne JavaScript,
+   ohne diese Datei oder nach dem Enddatum bleibt alles wie gewohnt.
+   Der Balken scrollt weg, die Kopfzeile bleibt angeheftet. Seine Höhe steht
+   in --banner-h (Token in main.css, sonst 0); der Hero rechnet sie ein, damit
+   Balken, Kopfzeile und Hero zusammen genau den ersten Bildschirm füllen.
+   Alle Maße der Anhänger in --u = 1/100 der Balkenhöhe.
+   Grafiken: tools/weihnachten.cjs → assets/img/weihnachten/
+   ========================================================================== */
+
+.xmas { display: none; }
+
+.is-xmas {
+  /* Smartphone: 5,25–6,5 rem, auf niedrigen Bildschirmen kleiner */
+  --banner-h: clamp(5.25rem, 13svh, 6.5rem);
+}
+@media (min-width: 48em) {
+  .is-xmas { --banner-h: clamp(6rem, 13svh, 8rem); }
+}
+@media (min-width: 64em) {
+  /* Desktop: flacher, damit das Teamfoto im ersten Bildschirm groß bleibt */
+  .is-xmas { --banner-h: clamp(4.5rem, 11svh, 7.5rem); }
+}
+
+.is-xmas .xmas {
+  --u: calc(var(--banner-h) / 100);
+  display: block;
+  position: relative;
+  z-index: 55;              /* über der Kopfzeile (50) */
+  height: var(--banner-h);
+  overflow: hidden;
+  background: var(--c-white);
+  pointer-events: none;
+}
+
+/* Girlande: Band oben, Tannenzweige hängen bis 36 % der Höhe herab und
+   verdecken den Anfang der Fäden */
+.is-xmas .xmas::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: calc(36 * var(--u));
+  background: url("../img/weihnachten/girlande.svg") 0 0 / auto 100% repeat-x;
+}
+
+.xmas__row {
+  position: relative;
+  height: 100%;
+  max-width: calc(var(--content) + 8rem);
+  margin-inline: auto;
+}
+
+/* Anhänger: Faden (gepunktet) oben, Grafik unten. --x Position in der
+   Zeile, --len Fadenlänge, --oh Höhe der Grafik, --ar Seitenverhältnis */
+.xmas__item {
+  --len: 24;
+  --oh: 46;
+  --ar: 0.75;
+  --amp: 3deg;
+  --dur: 4.2s;
+  --delay: 0s;
+  position: absolute;
+  top: calc(4 * var(--u));
+  left: var(--x, 50%);
+  z-index: 1;
+  width: calc(var(--oh) * var(--ar) * var(--u));
+  height: calc((var(--len) + var(--oh)) * var(--u));
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  background: var(--img) center bottom / 100% auto no-repeat;
+}
+.xmas__item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: calc(var(--len) * var(--u) + 1px);
+  translate: -50% 0;
+  background: radial-gradient(circle, var(--c-blue) 0.85px, transparent 1.3px) center top / 4px 4.5px repeat-y;
+}
+
+.xmas__item--glocke       { --img: url("../img/weihnachten/glocke.svg");       --ar: 0.75;  --x: 5%;    --len: 40; --dur: 4.6s; }
+.xmas__item--geschenk     { --img: url("../img/weihnachten/geschenk.svg");     --ar: 0.8;   --x: 15.5%; --len: 20; --dur: 3.8s; --delay: -1.2s; }
+.xmas__item--schneeflocke { --img: url("../img/weihnachten/schneeflocke.svg"); --ar: 0.762; --x: 26.5%; --len: 30; --oh: 48; --dur: 5.1s; --delay: -2.4s; }
+.xmas__item--tanne        { --img: url("../img/weihnachten/tanne.svg");        --ar: 0.714; --x: 37%;   --len: 16; --oh: 48; --dur: 4s;   --delay: -0.6s; }
+.xmas__item--zahn         { --img: url("../img/weihnachten/zahn.svg");         --ar: 0.714; --x: 63%;   --len: 18; --oh: 48; --dur: 4.4s; --delay: -3s; }
+.xmas__item--stern        { --img: url("../img/weihnachten/stern.svg");        --ar: 0.762; --x: 73.5%; --len: 30; --oh: 48; --dur: 3.9s; --delay: -1.8s; }
+.xmas__item--socke        { --img: url("../img/weihnachten/socke.svg");        --ar: 0.667; --x: 84%;   --len: 22; --oh: 48; --dur: 4.8s; --delay: -0.3s; }
+.xmas__item--kugel-klein  { --img: url("../img/weihnachten/kugel-klein.svg");  --ar: 0.667; --x: 95%;   --len: 42; --oh: 48; --dur: 4.3s; --delay: -2.7s; }
+
+/* Große Kugel mit Logo: hängt direkt unter der Girlande */
+.xmas__item--kugel {
+  --img: url("../img/weihnachten/kugel.svg");
+  --ar: 0.847;
+  --x: 50%;
+  --len: 0;
+  --oh: 94;
+  --amp: 1deg;
+  --dur: 5.5s;
+  z-index: 1;
+}
+.xmas__item--kugel::before { content: none; }
+/* Logo mittig auf der Kugel (Kugelmitte bei 134 von 236) */
+.xmas__logo {
+  position: absolute;
+  left: 50%;
+  top: 56.78%;
+  width: 70%;
+  aspect-ratio: 777 / 405;
+  translate: -50% -50%;
+  background-image: url("../img/weihnachten/logo-weiss-400.webp");
+  background-image: image-set(url("../img/weihnachten/logo-weiss-400.avif") type("image/avif"), url("../img/weihnachten/logo-weiss-400.webp") type("image/webp"));
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Sanftes Schaukeln, nur wenn Bewegung erwünscht ist */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas__item {
+    animation: xmas-swing var(--dur) ease-in-out var(--delay) infinite alternate;
+  }
+  .xmas__item--kugel { transition: scale 0.35s var(--ease); }
+}
+@keyframes xmas-swing {
+  from { rotate: calc(-1 * var(--amp)); }
+  to   { rotate: var(--amp); }
+}
+
+/* Breite Bildschirme (ab 80em), Startseite: Die große Kugel hängt tiefer,
+   in die freie Mitte der Kopfzeile zwischen Logo und Navigation – größer,
+   ohne dem Hero Höhe zu nehmen. Nur solange der Dreierblock im Bild ist
+   (.reach-in-view, main.js), denn sonst steht das Telefon in der Kopfzeile
+   und die Navigation reicht bis zur Mitte (Unterseiten immer). Dann schrumpft
+   die Kugel weich auf die normale Größe (176 × 0,534 = 94). */
+@media (min-width: 80em) {
+  .is-xmas .xmas { overflow: visible; }
+  .xmas__item--kugel {
+    --oh: 176;
+    scale: 0.534;
+  }
+  .reach-in-view .xmas__item--kugel { scale: 1; }
+}
+
+/* Smartphone: sieben Anhänger, Schneeflocke und Tanne entfallen */
+@media (max-width: 47.99em) {
+  .xmas__item--schneeflocke,
+  .xmas__item--tanne { display: none; }
+  .xmas__item--glocke      { --x: 7%; }
+  .xmas__item--geschenk    { --x: 20.5%; }
+  .xmas__item--zahn        { --x: 34%; }
+  .xmas__item--stern       { --x: 66%; }
+  .xmas__item--socke       { --x: 79.5%; }
+  .xmas__item--kugel-klein { --x: 93%; }
+}
+
+/* Querformat auf Smartphones (unter 600 px hoch): kein Balken – sonst
+   verschwände das Teamfoto hinter der Schnellkontakt-Leiste */
+@media (max-width: 63.99em) and (orientation: landscape) and (max-height: 37.49em) {
+  .is-xmas .xmas { display: none; }
+  .is-xmas { --banner-h: 0px; }
+}
+
+/* Hoher Kontrast (Windows): Dekoration ausblenden */
+@media (forced-colors: active) {
+  .is-xmas .xmas { display: none; }
+  .is-xmas { --banner-h: 0px; }
+}
+
+@media print {
+  .xmas { display: none !important; }
+}
